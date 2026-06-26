@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me · Samma Das</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      color: #1a2b3c;
+    }
+
+    .card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 20, 30, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      padding: 2.5rem 2.8rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 32px;
+      }
+    }
+
+    /* header / intro */
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .avatar-wrapper {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2b5b84, #1b3b5c);
+      width: 120px;
+      height: 120px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 30px -8px rgba(20, 50, 70, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .avatar-wrapper i {
+      font-size: 4.8rem;
+      color: white;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    .intro h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #0f2a3f, #1f4a6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    .intro .tagline {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #2c4b66;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tagline i {
+      color: #3d7ca8;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .divider {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #3d7ca8, #9bc3db);
+      border-radius: 8px;
+      margin: 0.8rem 0 0.2rem 0;
+    }
+
+    /* bio & quick facts */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin: 2rem 0 2.5rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .bio-text p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #1f3b4f;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .bio-text p i {
+      color: #3d7ca8;
+      margin-right: 6px;
+      width: 1.4rem;
+    }
+
+    .fact-list {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 12px rgba(0, 20, 30, 0.05);
+    }
+
+    .fact-list h3 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #1e3b52;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .fact-list h3 i {
+      color: #2b6a94;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(60, 100, 130, 0.08);
+    }
+
+    .fact-item:last-child {
+      border-bottom: none;
+    }
+
+    .fact-item i {
+      width: 1.5rem;
+      color: #2b6a94;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .fact-item span {
+      font-weight: 500;
+      color: #183247;
+    }
+
+    .fact-item small {
+      color: #3b5f7a;
+      font-weight: 400;
+      margin-left: 0.3rem;
+    }
+
+    /* skills / interests */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #10344b;
+      margin: 2rem 0 1.2rem 0;
+    }
+
+    .section-title i {
+      color: #3d7ca8;
+      font-size: 1.4rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-tag {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      padding: 0.5rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1d3f59;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .skill-tag i {
+      color: #2b6a94;
+      font-size: 0.8rem;
+    }
+
+    .skill-tag:hover {
+      background: white;
+      border-color: #9bc3db;
+      box-shadow: 0 6px 12px rgba(30, 80, 110, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .interests-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin: 0.5rem 0 0.8rem 0;
+    }
+
+    .interest-item {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      padding: 0.4rem 1.2rem 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1c3b52;
+    }
+
+    .interest-item i {
+      color: #2b6a94;
+      width: 1.2rem;
+      font-size: 1rem;
+    }
+
+    /* social + footer */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(60, 100, 130, 0.15);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons a {
+      color: #244b66;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0, 10, 20, 0.02);
+    }
+
+    .social-icons a:hover {
+      background: white;
+      color: #0f344d;
+      transform: scale(1.05);
+      border-color: #b6d4e8;
+      box-shadow: 0 8px 16px rgba(30, 80, 110, 0.1);
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #3b5f7a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note i {
+      color: #5b8aa8;
+      font-size: 0.8rem;
+    }
+
+    .footer-note a {
+      color: #1d4c6e;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted rgba(40, 80, 110, 0.2);
+    }
+
+    .footer-note a:hover {
+      border-bottom-color: #2b6a94;
+    }
+
+    .highlight {
+      background: rgba(61, 124, 168, 0.08);
+      padding: 0.1rem 0.4rem;
+      border-radius: 12px;
+      font-weight: 500;
+      color: #1d4c6e;
+    }
+
+    @media (max-width: 450px) {
+      .social-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <!-- HEADER: avatar + intro -->
+    <div class="profile-header">
+      <div class="avatar-wrapper" aria-label="Avatar icon">
+        <i class="fas fa-user-astronaut"></i>
+      </div>
+      <div class="intro">
+        <h1>Samma Das</h1>
+        <div class="tagline">
+          <i class="fas fa-bolt"></i> electrical technology · student
+          <span style="opacity:0.4; margin:0 0.2rem;">|</span>
+          <i class="fas fa-map-pin" style="font-size:0.9rem;"></i> Chattogram
+        </div>
+        <div class="divider"></div>
+      </div>
+    </div>
+
+    <!-- BIO + quick facts (updated with Samma's details) -->
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>
+          <i class="fas fa-quote-left" style="opacity:0.3; font-size:1.2rem;"></i> 
+          I'm Samma Das — a student at <span class="highlight">Chattogram Polytechnic Institution</span> 
+          in the Department of Electrical Technology. I'm passionate about circuits, 
+          renewable energy, and hands-on problem solving.
+        </p>
+        <p>
+          <i class="fas fa-rocket" style="opacity:0.7;"></i> 
+          Currently learning about <span class="highlight">power systems</span> and 
+          <span class="highlight">industrial automation</span>. I enjoy working on 
+          practical projects that bridge theory and real-world application.
+        </p>
+      </div>
+      <div class="fact-list">
+        <h3><i class="fas fa-bolt"></i> quick facts</h3>
+        <div class="fact-item"><i class="fas fa-graduation-cap"></i><span>Chattogram Polytechnic</span> <small>Electrical</small></div>
+        <div class="fact-item"><i class="fas fa-code"></i><span>Student</span> <small>3rd year</small></div>
+        <div class="fact-item"><i class="fas fa-map-marker-alt"></i><span>Chattogram · BD</span> <small></small></div>
+        <div class="fact-item"><i class="fas fa-envelope"></i><span>sammadas091@gmail.com</span> <small></small></div>
+        <div class="fact-item"><i class="fas fa-phone"></i><span>01975093159</span> <small></small></div>
+      </div>
+    </div>
+
+    <!-- SKILLS – explicitly includes AutoCAD and Electrical circuits -->
+    <div class="section-title">
+      <i class="fas fa-tools"></i> <span>skills & interests</span>
+    </div>
+    <div class="skill-tags">
+      <span class="skill-tag"><i class="fas fa-bolt"></i> Electrical circuits</span>
+      <span class="skill-tag"><i class="fas fa-drafting-compass"></i> AutoCAD</span>
+      <span class="skill-tag"><i class="fas fa-solar-panel"></i> Renewable energy</span>
+      <span class="skill-tag"><i class="fas fa-microchip"></i> Embedded basics</span>
+      <span class="skill-tag"><i class="fas fa-cogs"></i> Automation</span>
+      <span class="skill-tag"><i class="fas fa-plug"></i> Wiring & control</span>
+      <span class="skill-tag"><i class="fas fa-chart-line"></i> Data analysis</span>
+      <span class="skill-tag"><i class="fas fa-code"></i> Python</span>
+    </div>
+
+    <!-- INTERESTS (updated) -->
+    <div class="section-title" style="margin-top: 1.8rem;">
+      <i class="fas fa-heart" style="color: #b16d7a;"></i> <span>what I love</span>
+    </div>
+    <div class="interests-grid">
+      <span class="interest-item"><i class="fas fa-sun"></i> solar tech</span>
+      <span class="interest-item"><i class="fas fa-wrench"></i> tinkering</span>
+      <span class="interest-item"><i class="fas fa-book"></i> sci-fi books</span>
+      <span class="interest-item"><i class="fas fa-tree"></i> nature</span>
+      <span class="interest-item"><i class="fas fa-futbol"></i> football</span>
+      <span class="interest-item"><i class="fas fa-music"></i> acoustic guitar</span>
+    </div>
+
+    <!-- SOCIAL + FOOTER (with real email & phone) -->
+    <div class="social-links">
+      <div class="social-icons">
+        <!-- social placeholders – you can replace '#' with real links -->
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="footer-note">
+        <i class="fas fa-envelope"></i> 
+        <a href="mailto:sammadas091@gmail.com">sammadas091@gmail.com</a>
+        <span style="opacity:0.25; margin:0 0.3rem;">·</span>
+        <i class="fas fa-phone"></i> 
+        <a href="tel:+8801975093159">01975093159</a>
+        <span style="opacity:0.25; margin:0 0.3rem;">·</span>
+        <i class="fas fa-crown" style="opacity:0.4;"></i> 2026
+      </div>
+    </div>
+  </main>
+</body>
+</html>
